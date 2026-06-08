@@ -1,0 +1,65 @@
+Van der Pol Neural ODE validation summary
+
+Timestamp: 20260608_154400
+Results folder: vdp_results/run_20260608_154400
+
+Model: Parameter-Modulated Residual Controlled Neural ODE.
+Learned form: xdot_theta = f_theta(x, mu, t) + G_theta(x, mu, t)u.
+Architecture: f_theta and G_theta use parameter-modulated residual blocks.
+The operating parameter mu modulates hidden features using learned scale and shift functions.
+
+Parameter sampling:
+- 1000 mu samples are generated from mu in [0, 2.25].
+- 70% are sampled uniformly from [0, 2.25].
+- 30% are sampled densely near the boundary [2.0, 2.25].
+- 80% of the total samples are used for training.
+- 20% of the total samples are used for validation.
+- Unseen extrapolation uses mu values outside 2.25.
+
+Number of train mu samples: 800
+Number of validation mu samples: 200
+Unseen extrapolation mu values: [2.45, 2.75, 3.0]
+Main plotted unseen extrapolation mu: 2.45
+
+Total simulation time: 25 seconds
+Epochs: 25000
+Derivative train MSE: 4.0588e-04
+Derivative validation MSE: 5.6587e-04
+Best validation loss: 5.6587e-04
+Saved model: vdp_results/run_20260608_154400/vdp_param_modulated_resnode_20260608_154400.pt
+
+Inside-range metrics mean +/- std:
+- Trajectory MSE: 5.1722e-03 +/- 7.7446e-03
+- Period error e_T: 2.0000e-02 +/- 2.4495e-02
+- Amplitude error e_A: 6.3194e-02 +/- 1.5729e-01
+- Controllability Gramian error e_Wc: 1.2668e+00 +/- 1.8926e+00
+- Observability Gramian error e_Wo: 5.3016e+00 +/- 8.6311e+00
+- Robustness error: 1.2732e-02 +/- 9.3689e-03
+- Disturbance-induced Delta Wc: 5.8893e+00 +/- 1.5402e+01
+- Disturbance-induced Delta Wo: 6.9207e+00 +/- 9.0009e+00
+- Koopman residual: 3.7208e-01 +/- 1.5980e-01
+
+Unseen-extrapolation metrics mean +/- std:
+- Trajectory MSE: 3.0180e+00 +/- 1.7872e+00
+- Period error e_T: nan +/- nan
+- Amplitude error e_A: 2.1559e-02 +/- 1.8314e-02
+- Controllability Gramian error e_Wc: 1.7819e+02 +/- 1.5498e+02
+- Observability Gramian error e_Wo: 1.8697e+02 +/- 1.1453e+02
+- Robustness error: 2.3755e-02 +/- 1.5728e-02
+- Disturbance-induced Delta Wc: 7.3097e+01 +/- 1.0294e+02
+- Disturbance-induced Delta Wo: 1.2066e+01 +/- 5.7840e+00
+- Koopman residual: 5.2285e-01 +/- 2.8387e-03
+
+Honest limitations:
+- This implementation uses neural networks for f_theta and G_theta.
+- The model is trained using derivative samples from the reference system.
+- The training and validation parameter values lie within mu in [0, 2.25].
+- The unseen test values are extrapolation points outside the training range.
+- Gramians are local and trajectory-dependent.
+- The Gramian results do not prove global controllability or global observability.
+- The Koopman residual uses polynomial lifting only for evaluation.
+
+Main interpretation:
+The Van der Pol example validates whether the learned controlled Neural ODE
+can reproduce parameter-dependent limit-cycle dynamics while preserving
+local controllability, observability, Koopman, and robustness indicators.
